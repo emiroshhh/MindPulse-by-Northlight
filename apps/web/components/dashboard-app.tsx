@@ -76,6 +76,7 @@ export function DashboardApp({ user: initialUser }: { user: User | null }) {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reconcile a refreshed server session with the existing client session.
     setUser(initialUser);
   }, [initialUser]);
 
@@ -114,6 +115,7 @@ export function DashboardApp({ user: initialUser }: { user: User | null }) {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the browser dismissal after the server markup hydrates.
     setShowGuestBanner(!readJson(GUEST_BANNER_KEY, false));
   }, []);
 

@@ -28,6 +28,11 @@ const UI = {
     beta: 'How to test the student beta',
     privacy: 'How MindPulse handles student data',
     footer: 'Public information',
+    publisher: 'Published by Northlight',
+    sections: 'In this guide',
+    example: 'Example plan',
+    message: 'Teacher message',
+    steps: 'Step by step',
   },
   ru: {
     language: 'Язык',
@@ -38,6 +43,11 @@ const UI = {
     beta: 'Как протестировать студенческую бету',
     privacy: 'Как MindPulse работает с данными студентов',
     footer: 'Публичная информация',
+    publisher: 'Издатель — Northlight',
+    sections: 'В этом материале',
+    example: 'Пример плана',
+    message: 'Сообщение учителю',
+    steps: 'Порядок действий',
   },
   kk: {
     language: 'Тіл',
@@ -48,6 +58,11 @@ const UI = {
     beta: 'Студенттік бета-нұсқаны қалай сынауға болады',
     privacy: 'MindPulse студент деректерін қалай өңдейді',
     footer: 'Ашық ақпарат',
+    publisher: 'Жариялаған — Northlight',
+    sections: 'Нұсқаулық бөлімдері',
+    example: 'Жоспар үлгісі',
+    message: 'Мұғалімге хабарлама',
+    steps: 'Қадамдар',
   },
   es: {
     language: 'Idioma',
@@ -58,6 +73,11 @@ const UI = {
     beta: 'Cómo probar la beta para estudiantes',
     privacy: 'Cómo trata MindPulse los datos estudiantiles',
     footer: 'Información pública',
+    publisher: 'Publicado por Northlight',
+    sections: 'En esta guía',
+    example: 'Plan de ejemplo',
+    message: 'Mensaje al profesor',
+    steps: 'Paso a paso',
   },
 } satisfies Record<MarketingLocale, Record<string, string>>;
 
@@ -91,6 +111,7 @@ export function LocalizedAcquisitionPage({
   const copy = acquisitionPageCopyFor(page, locale);
   const links = acquisitionLinksCopyFor(locale);
   const ui = UI[locale];
+  const toolHref = `${APP_PATHS[page]}#lang=${locale}`;
   const alternatePage: AcquisitionPageId =
     page === 'ai-study-planner' ? 'catch-up-on-schoolwork' : 'ai-study-planner';
   const alternateTitle =
@@ -143,12 +164,12 @@ export function LocalizedAcquisitionPage({
               </Link>
             ))}
           </nav>
-          <Link
-            href="/app"
+          <a
+            href={`/app#lang=${locale}`}
             className="inline-flex min-h-11 items-center rounded-full bg-sage px-4 text-sm font-semibold text-canvas"
           >
             {ui.app}
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -171,7 +192,83 @@ export function LocalizedAcquisitionPage({
             <p className="mt-6 max-w-4xl text-lg leading-9 text-muted">
               {copy.intro}
             </p>
+            <Link
+              href={localizedMarketingPath(locale, '/why')}
+              className="mt-3 inline-block text-sm text-muted underline"
+            >
+              {ui.publisher}
+            </Link>
+            <nav
+              aria-label={ui.sections}
+              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold"
+            >
+              <a
+                href="#example"
+                className="inline-flex min-h-11 items-center underline"
+              >
+                {ui.example}
+              </a>
+              {copy.teacherMessage && (
+                <a
+                  href="#teacher-message"
+                  className="inline-flex min-h-11 items-center underline"
+                >
+                  {ui.message}
+                </a>
+              )}
+              <a
+                href="#steps"
+                className="inline-flex min-h-11 items-center underline"
+              >
+                {ui.steps}
+              </a>
+              <a
+                href={toolHref}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sage px-4 text-canvas"
+              >
+                {copy.ctaLabel} <ArrowRight aria-hidden="true" size={16} />
+              </a>
+            </nav>
           </header>
+
+          <section className="mt-6 rounded-[2rem] bg-sage-soft p-6 shadow-soft sm:p-8">
+            <h2
+              id="example"
+              tabIndex={-1}
+              className="scroll-mt-4 text-3xl font-semibold"
+            >
+              {copy.exampleTitle}
+            </h2>
+            <p className="mt-3 max-w-4xl leading-8 text-ink">
+              {copy.exampleContext}
+            </p>
+            <ul className="mt-5 space-y-3">
+              {copy.exampleItems.map((item) => (
+                <li key={item} className="flex gap-3 leading-8">
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-sage"
+                    size={19}
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {copy.teacherMessage && (
+              <div className="mt-6 max-w-3xl">
+                <h3
+                  id="teacher-message"
+                  tabIndex={-1}
+                  className="scroll-mt-4 text-xl font-semibold"
+                >
+                  {copy.teacherMessage.heading}
+                </h3>
+                <p className="mt-3 rounded-2xl bg-surface p-4 leading-7">
+                  {copy.teacherMessage.text}
+                </p>
+              </div>
+            )}
+          </section>
 
           <section className="mt-6 rounded-[2rem] bg-ink p-6 text-canvas shadow-soft sm:p-8">
             <h2 className="text-3xl font-semibold">{copy.answerTitle}</h2>
@@ -200,7 +297,13 @@ export function LocalizedAcquisitionPage({
           </section>
 
           <section className="mt-6">
-            <h2 className="text-3xl font-semibold">{copy.stepsTitle}</h2>
+            <h2
+              id="steps"
+              tabIndex={-1}
+              className="scroll-mt-4 text-3xl font-semibold"
+            >
+              {copy.stepsTitle}
+            </h2>
             <p className="mt-3 max-w-4xl leading-8 text-muted">
               {copy.stepsIntro}
             </p>
@@ -210,7 +313,10 @@ export function LocalizedAcquisitionPage({
                   key={step.title}
                   className="grid gap-4 rounded-mp bg-surface p-6 shadow-soft sm:grid-cols-[3rem_1fr]"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-sage font-bold text-canvas">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-sage font-bold text-canvas"
+                  >
                     {index + 1}
                   </span>
                   <div>
@@ -220,25 +326,6 @@ export function LocalizedAcquisitionPage({
                 </li>
               ))}
             </ol>
-          </section>
-
-          <section className="mt-8 rounded-[2rem] bg-sage-soft p-6 shadow-soft sm:p-8">
-            <h2 className="text-3xl font-semibold">{copy.exampleTitle}</h2>
-            <p className="mt-3 max-w-4xl leading-8 text-ink">
-              {copy.exampleContext}
-            </p>
-            <ul className="mt-5 space-y-3">
-              {copy.exampleItems.map((item) => (
-                <li key={item} className="flex gap-3 leading-8">
-                  <CheckCircle2
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-sage"
-                    size={19}
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section className="mt-6 rounded-[2rem] border border-ink/10 bg-surface p-6 shadow-soft sm:p-8">
@@ -320,12 +407,12 @@ export function LocalizedAcquisitionPage({
             <p className="mt-3 max-w-4xl leading-8 text-canvas/70">
               {copy.ctaBody}
             </p>
-            <Link
-              href={APP_PATHS[page]}
+            <a
+              href={toolHref}
               className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage px-6 font-semibold text-canvas"
             >
               {copy.ctaLabel} <ArrowRight aria-hidden="true" size={17} />
-            </Link>
+            </a>
           </section>
         </article>
 

@@ -13,6 +13,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import type { RecoveryPlan } from '@mindpulse/shared';
 import { copyFor } from '@/lib/mindpulse/i18n';
+import { acquisitionLinksCopyFor } from '@/lib/mindpulse/acquisition-links-i18n';
+import { localizedMarketingPath } from '@/lib/seo';
 import {
   authHeaders,
   healSessionTokenFallback,
@@ -87,6 +89,7 @@ export function RecoveryFlow({
 
   useEffect(() => {
     const existing = readJson<StoredRecovery | null>(GUEST_RECOVERY_KEY, null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the saved recovery plan after the server markup hydrates.
     if (existing?.plan) setStored(existing);
   }, []);
 
@@ -287,6 +290,12 @@ export function RecoveryFlow({
           {copy.title}
         </h1>
         <p className="mt-4 max-w-2xl leading-8 text-muted">{copy.intro}</p>
+        <Link
+          href={localizedMarketingPath(language, '/catch-up-on-schoolwork')}
+          className="inline-flex min-h-11 items-center font-semibold text-ink underline"
+        >
+          {acquisitionLinksCopyFor(language).recoveryNav}
+        </Link>
 
         {crisis ? (
           <div

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { MindPulseTool } from './mindpulse/tools';
 
 export const CANONICAL_ORIGIN = 'https://usemindpulse.com' as const;
 export const DOCUMENT_LANGUAGE_HEADER = 'x-mindpulse-document-language';
@@ -104,22 +105,39 @@ export function createPublicPageMetadata({
   description: string;
 }): Metadata {
   const url = absoluteSiteUrl(localizedMarketingPath(locale, pathname));
+  return pageMetadata(title, description, locale, {
+    canonical: url,
+    languages: languageAlternates(pathname),
+  });
+}
+
+export function publicToolMetadata(
+  tool: Pick<MindPulseTool, 'title' | 'explanation' | 'route'>,
+): Metadata {
+  return pageMetadata(`${tool.title} · MindPulse`, tool.explanation, 'en', {
+    canonical: absoluteSiteUrl(tool.route),
+  });
+}
+
+function pageMetadata(
+  title: string,
+  description: string,
+  locale: MarketingLocale,
+  alternates: { canonical: string; languages?: Record<string, string> },
+): Metadata {
   const socialImageUrl = absoluteSiteUrl(SOCIAL_PREVIEW_IMAGE_PATH);
   const socialImageAlt = SOCIAL_PREVIEW_IMAGE_ALTS[locale];
 
   return {
     title: { absolute: title },
     description,
-    alternates: {
-      canonical: url,
-      languages: languageAlternates(pathname),
-    },
+    alternates,
     openGraph: {
       type: 'website',
       siteName: 'MindPulse by Northlight',
       title,
       description,
-      url,
+      url: alternates.canonical,
       images: [
         {
           url: socialImageUrl,

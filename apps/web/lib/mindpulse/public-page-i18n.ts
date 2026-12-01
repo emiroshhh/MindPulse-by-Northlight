@@ -161,8 +161,8 @@ const ENGLISH_AND_SPANISH_PUBLIC_PAGES: Record<
           body: 'MindPulse starts with guest access and six focused tools. It gives practical support without pretending to replace teachers, professionals, trusted adults, or emergency services.',
         },
         {
-          title: 'What I am trying to build',
-          body: 'A calm workspace that turns one real situation into a manageable next action, supports recovery after missed days, and lets students keep useful progress privately.',
+          title: 'Who is behind MindPulse?',
+          body: 'MindPulse is a Northlight project. The beta lets a student bring one assignment, try a suggested first step, and build a catch-up plan after missed classes. Student feedback guides what Northlight improves next.',
         },
         {
           title: 'Product principles',
@@ -204,8 +204,8 @@ const ENGLISH_AND_SPANISH_PUBLIC_PAGES: Record<
           body: 'MindPulse empieza con acceso como invitado y seis herramientas específicas. Ofrece apoyo práctico sin pretender sustituir a docentes, profesionales, personas de confianza ni servicios de emergencia.',
         },
         {
-          title: 'Lo que intento construir',
-          body: 'Un espacio tranquilo que convierta una situación real en una acción manejable, ayude a retomar después de acumular trabajo atrasado y permita guardar el progreso útil de forma privada.',
+          title: '¿Quién está detrás de MindPulse?',
+          body: 'MindPulse es un proyecto de Northlight. En la beta puedes describir una tarea, probar un primer paso y organizar las entregas pendientes después de faltar a clase. Northlight recoge los comentarios del alumnado para decidir qué mejorar.',
         },
         {
           title: 'Principios del producto',

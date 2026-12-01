@@ -1,4 +1,4 @@
-import { access, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,7 +28,16 @@ const paths = [
 const localizedRoutes = paths.flatMap((suffix) =>
   locales.map((locale) => `/${locale}${suffix}`),
 );
-const expectedSitemapUrls = localizedRoutes.map(
+const publicToolRoutes = [
+  '/goals',
+  '/habits',
+  '/motivation',
+  '/planner',
+  '/recovery',
+  '/reflection',
+  '/study',
+];
+const expectedSitemapUrls = [...localizedRoutes, ...publicToolRoutes].map(
   (route) => `https://usemindpulse.com${route}`,
 );
 const staticRoutes = [
@@ -40,12 +49,7 @@ const staticRoutes = [
   '/why',
 ];
 const staticAuthRoutes = ['/login', '/signup'];
-const requestRenderedProductRoutes = [
-  '/app',
-  '/study',
-  '/planner',
-  '/recovery',
-];
+const requestRenderedProductRoutes = ['/app', ...publicToolRoutes];
 const forbiddenOrigins = [
   'http://localhost',
   'https://localhost',
@@ -84,10 +88,10 @@ function routeArtifactPath(route, extension) {
   return path.join(appOutputDirectory, `${relative}.${extension}`);
 }
 
-function routeCachePath(route) {
-  const relative = route === '/' ? 'index' : route.slice(1);
-  return path.join(openNextCacheDirectory, `${relative}.cache`);
-}
+const pageCacheFiles = await readdir(
+  path.join(openNextCacheDirectory, 'route-cache', 'APP_PAGE'),
+  { recursive: true },
+);
 
 for (const route of localizedRoutes) {
   assert(
@@ -114,7 +118,12 @@ for (const route of [...staticRoutes, ...staticAuthRoutes]) {
     `${route}: expected a prerender-manifest entry`,
   );
   await access(routeArtifactPath(route, 'html'));
-  await access(routeCachePath(route));
+  const name = route === '/' ? 'index' : route.slice(1);
+  const suffix = path.join('$', `${name}.cache`);
+  assert(
+    pageCacheFiles.some((file) => file.endsWith(path.sep + suffix)),
+    `${route}: missing from the built Worker page cache`,
+  );
 }
 
 for (const route of requestRenderedProductRoutes) {
@@ -146,10 +155,14 @@ const sitemapLocations = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(
   ([, location]) => new URL(location).href,
 );
 assert(
-  (sitemapXml.match(/<url(?:\s|>)/gi) ?? []).length === 32,
-  'sitemap: expected exactly 32 <url> entries',
+  (sitemapXml.match(/<url(?:\s|>)/gi) ?? []).length ===
+    expectedSitemapUrls.length,
+  'sitemap: wrong number of <url> entries',
 );
-assert(sitemapLocations.length === 32, 'sitemap: expected 32 <loc> entries');
+assert(
+  sitemapLocations.length === expectedSitemapUrls.length,
+  'sitemap: incorrect <loc> count',
+);
 assert(
   new Set(sitemapLocations).size === sitemapLocations.length,
   'sitemap: duplicate URL entry',
@@ -157,7 +170,7 @@ assert(
 assert(
   new Set(sitemapLocations).size === expectedSitemapUrls.length &&
     expectedSitemapUrls.every((url) => sitemapLocations.includes(url)),
-  'sitemap: URL set does not match the approved marketing routes',
+  'sitemap: URL set does not match the public pages and tools',
 );
 assert(
   !/<(?:lastmod|changefreq|priority)>/i.test(sitemapXml),

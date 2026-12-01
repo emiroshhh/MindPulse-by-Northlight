@@ -18,6 +18,15 @@ const paths = [
 const expectedUrls = paths.flatMap((path) =>
   locales.map((locale) => `https://usemindpulse.com/${locale}${path}`),
 );
+const toolPaths = [
+  '/goals',
+  '/habits',
+  '/motivation',
+  '/planner',
+  '/recovery',
+  '/reflection',
+  '/study',
+];
 
 function values(value: string | string[] | undefined): string[] {
   if (value === undefined) return [];
@@ -25,12 +34,16 @@ function values(value: string | string[] | undefined): string[] {
 }
 
 describe('SEO discovery routes', () => {
-  it('publishes all 32 localized marketing URLs with reciprocal alternates', async () => {
+  it('publishes localized marketing pages and the single URL for each public tool', async () => {
     const entries = await sitemap();
     const urls = entries.map(({ url }) => new URL(url).href);
 
-    expect(entries).toHaveLength(32);
-    expect(new Set(urls)).toEqual(new Set(expectedUrls));
+    expect(new Set(urls)).toEqual(
+      new Set([
+        ...expectedUrls,
+        ...toolPaths.map((path) => `https://usemindpulse.com${path}`),
+      ]),
+    );
     expect(new Set(urls)).toHaveLength(entries.length);
 
     for (const entry of entries) {
@@ -43,6 +56,10 @@ describe('SEO discovery routes', () => {
       expect(entry).not.toHaveProperty('changeFrequency');
       expect(entry).not.toHaveProperty('priority');
 
+      if (toolPaths.includes(url.pathname)) {
+        expect(entry.alternates).toBeUndefined();
+        continue;
+      }
       const suffix = url.pathname.replace(/^\/(?:en|ru|kk|es)/, '');
       expect(entry.alternates?.languages).toEqual({
         en: `https://usemindpulse.com/en${suffix}`,

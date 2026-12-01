@@ -61,6 +61,7 @@ export function NextActionCard({
   } | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the saved action after the server markup hydrates.
     setCurrent(readJson<StoredNextAction | null>(NEXT_ACTION_KEY, null));
     setHydrated(true);
   }, []);

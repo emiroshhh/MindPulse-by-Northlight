@@ -24,7 +24,7 @@ export type ToolIntakeField = {
 
 export type MindPulseTool = {
   id: ModeId;
-  route: string;
+  route: `/${string}`;
   title: string;
   shortTitle: string;
   headline: string;

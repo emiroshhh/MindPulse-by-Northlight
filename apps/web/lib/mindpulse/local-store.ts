@@ -35,7 +35,11 @@ export function readLanguagePreference(
 }
 
 export function setLanguagePreference(language: StoredLanguage) {
-  writeJson(LANGUAGE_KEY, language);
+  try {
+    writeJson(LANGUAGE_KEY, language);
+  } catch {
+    // Storage may be disabled; the current page can still switch languages.
+  }
   if (typeof window !== 'undefined') {
     window.dispatchEvent(
       new CustomEvent<StoredLanguage>(LANGUAGE_CHANGE_EVENT, {

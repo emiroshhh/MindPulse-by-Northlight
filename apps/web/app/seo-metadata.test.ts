@@ -85,6 +85,9 @@ const nonCanonicalRouteMetadata: Array<[string, Metadata]> = [
   ['/app', appMetadata],
   ['/login', loginMetadata],
   ['/signup', signupMetadata],
+];
+
+const toolRouteMetadata: Array<[string, Metadata]> = [
   ['/goals', goalsMetadata],
   ['/habits', habitsMetadata],
   ['/motivation', motivationMetadata],
@@ -145,7 +148,9 @@ function expectIndexableCandidate(metadata: Metadata) {
 
 describe('production SEO metadata', () => {
   it('uses the verified origin as metadataBase without inherited URL metadata', () => {
-    expect(rootMetadata.metadataBase?.href).toBe('https://usemindpulse.com/');
+    expect(rootMetadata.metadataBase?.toString()).toBe(
+      'https://usemindpulse.com/',
+    );
     expect(rootMetadata.alternates?.canonical).toBeUndefined();
     expect(rootMetadata.openGraph?.url).toBeUndefined();
   });
@@ -207,12 +212,25 @@ describe('production SEO metadata', () => {
     },
   );
 
+  it.each(toolRouteMetadata)(
+    '%s exposes a public tool with one canonical URL and actionable metadata',
+    (pathname, metadata) => {
+      const canonical = `https://usemindpulse.com${pathname}`;
+      expect(metadata.alternates).toEqual({ canonical });
+      expect(metadata.openGraph?.url).toBe(canonical);
+      expect(absoluteTitle(metadata)).toMatch(/ · MindPulse$/);
+      expect(metadata.description?.trim().length).toBeGreaterThan(30);
+      expectIndexableCandidate(metadata);
+    },
+  );
+
   it('contains no forbidden host in search-facing URL metadata', () => {
     const serialized = JSON.stringify(
       [
         rootMetadata,
         ...publicRouteMetadata.map(({ metadata }) => metadata),
         ...nonCanonicalRouteMetadata.map(([, metadata]) => metadata),
+        ...toolRouteMetadata.map(([, metadata]) => metadata),
       ],
       (_key, value) => (value instanceof URL ? value.href : value),
     ).toLowerCase();

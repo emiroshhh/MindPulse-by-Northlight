@@ -23,6 +23,7 @@ export function LogoutButton({
       });
     } finally {
       clearClientSessionToken();
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Reload the document to discard the signed-out session state.
       window.location.href = '/';
     }
   }

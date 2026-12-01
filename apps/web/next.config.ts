@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Keep canonical and language links in the initial HTML head for every crawler.
+  htmlLimitedBots: /.*/,
   transpilePackages: ['@mindpulse/shared'],
   experimental: { optimizePackageImports: ['lucide-react'] },
   async redirects() {
