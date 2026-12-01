@@ -31,15 +31,15 @@ import {
   type LanguageCode,
 } from '@/lib/mindpulse/tools';
 
-const FEATURE_ICONS = [
-  BookOpen,
-  CalendarDays,
-  Zap,
-  Repeat2,
-  Target,
-  Sparkles,
-  LifeBuoy,
-  MessageSquareText,
+const FEATURES = [
+  [BookOpen, '/study'],
+  [CalendarDays, '/planner'],
+  [Zap, '/motivation'],
+  [Repeat2, '/habits'],
+  [Target, '/goals'],
+  [Sparkles, '/reflection'],
+  [LifeBuoy, '/recovery'],
+  [MessageSquareText, '/app'],
 ] as const;
 
 export function LandingPage({
@@ -213,18 +213,18 @@ export function LandingPage({
               {copy.featuresTitle}
             </h2>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.featureNames.map((title, index) => {
-                const Icon = FEATURE_ICONS[index] ?? Sparkles;
-                return (
-                  <div
-                    key={title}
-                    className="rounded-mp bg-surface p-5 shadow-soft"
-                  >
-                    <Icon className="text-sage" size={21} />
-                    <h3 className="mt-5 font-semibold">{title}</h3>
-                  </div>
-                );
-              })}
+              {FEATURES.map(([Icon, path], index) => (
+                <a
+                  key={path}
+                  href={`${path}#lang=${language}`}
+                  className="rounded-mp bg-surface p-5 shadow-soft hover:underline"
+                >
+                  <Icon aria-hidden="true" className="text-sage" size={21} />
+                  <h3 className="mt-5 font-semibold">
+                    {copy.featureNames[index]}
+                  </h3>
+                </a>
+              ))}
             </div>
           </div>
         </section>

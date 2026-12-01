@@ -212,6 +212,15 @@ for (const { locale, suffix, route } of routes) {
     );
   }
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+  if (!suffix) {
+    const hrefs = tags(html, 'a').map((tag) => attribute(tag, 'href'));
+    for (const tool of toolRoutes) {
+      assert(
+        hrefs.includes(`${tool}#lang=${locale}`),
+        `${route}: missing localized link to ${tool}`,
+      );
+    }
+  }
   assert(
     h1 && visibleText(h1).length >= 20,
     `${route}: missing a meaningful raw H1`,
