@@ -189,15 +189,6 @@ export function LocalizedAcquisitionPage({
             <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-tight tracking-[-.04em] sm:text-6xl">
               {copy.title}
             </h1>
-            <p className="mt-6 max-w-4xl text-lg leading-9 text-muted">
-              {copy.intro}
-            </p>
-            <Link
-              href={localizedMarketingPath(locale, '/why')}
-              className="mt-3 inline-block text-sm text-muted underline"
-            >
-              {ui.publisher}
-            </Link>
             <nav
               aria-label={ui.sections}
               className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold"
@@ -229,6 +220,15 @@ export function LocalizedAcquisitionPage({
                 {copy.ctaLabel} <ArrowRight aria-hidden="true" size={16} />
               </a>
             </nav>
+            <p className="mt-6 max-w-4xl text-lg leading-9 text-muted">
+              {copy.intro}
+            </p>
+            <Link
+              href={localizedMarketingPath(locale, '/why')}
+              className="mt-3 inline-block text-sm text-muted underline"
+            >
+              {ui.publisher}
+            </Link>
           </header>
 
           <section className="mt-6 rounded-[2rem] bg-sage-soft p-6 shadow-soft sm:p-8">

@@ -136,6 +136,12 @@ for (const route of requestRenderedProductRoutes) {
 for (const route of staticAuthRoutes) {
   const html = await readFile(routeArtifactPath(route, 'html'), 'utf8');
   assert(
+    html.includes('href="#main-content"') &&
+      (html.match(/\bid="main-content"/g) ?? []).length === 1 &&
+      /<main\b[^>]*\bid="main-content"/i.test(html),
+    `${route}: the prerendered skip link must target the main landmark`,
+  );
+  assert(
     /<meta\s+name="robots"\s+content="noindex, follow"\s*\/?>/i.test(html),
     `${route}: prerendered artifact must contain noindex, follow`,
   );
