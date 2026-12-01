@@ -4,7 +4,7 @@ import type { MindPulseTool } from './tools';
 /** Complete, first-class Spanish product copy. */
 export const ES: UiCopy = {
   navDashboard: 'Panel',
-  navWhy: 'Por qué creé esto',
+  navWhy: 'Sobre el proyecto',
   navAgent: 'Agente',
   navLogin: 'Iniciar sesión',
   navLogout: 'Cerrar sesión',
@@ -20,7 +20,7 @@ export const ES: UiCopy = {
   heroSubtitle:
     'MindPulse te ayuda a estudiar, planificar, recuperar la motivación, crear hábitos, dividir metas y reflexionar sin culpa. Empieza como invitado o crea una cuenta gratuita cuando quieras guardar tu progreso.',
   heroOpenChat: 'Abrir chat con IA',
-  heroWhy: 'Por qué creé esto',
+  heroWhy: 'Sobre el proyecto',
   onboardingLabel: 'Empieza aquí',
   onboardingTitle: 'Obtén algo útil en menos de un minuto.',
   onboardingIntro:
@@ -141,7 +141,7 @@ export const ES: UiCopy = {
     'Vuelve mañana con una tarea real.',
   ],
   footerDashboard: 'Panel',
-  footerWhy: 'Por qué creé esto',
+  footerWhy: 'Sobre el proyecto',
   footerBeta: 'Prueba beta',
   footerCaseStudy: 'Caso de estudio',
   footerImpact: 'Impacto',

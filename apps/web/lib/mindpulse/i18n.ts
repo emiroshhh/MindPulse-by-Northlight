@@ -256,7 +256,7 @@ export type UiCopy = {
 
 const EN: UiCopy = {
   navDashboard: 'Dashboard',
-  navWhy: 'Why I built this',
+  navWhy: 'About the project',
   navAgent: 'Agent',
   navLogin: 'Log in',
   navLogout: 'Logout',
@@ -274,7 +274,7 @@ const EN: UiCopy = {
   heroSubtitle:
     'MindPulse helps you study, plan, reset motivation, build habits, break down goals, and reflect without guilt. Start as a guest, or create a free account when you want saved progress.',
   heroOpenChat: 'Open AI chat',
-  heroWhy: 'Why I built this',
+  heroWhy: 'About the project',
   onboardingLabel: 'Start here',
   onboardingTitle: 'Get value in under one minute.',
   onboardingIntro:
@@ -386,7 +386,7 @@ const EN: UiCopy = {
   ],
 
   footerDashboard: 'Dashboard',
-  footerWhy: 'Why I built this',
+  footerWhy: 'About the project',
   footerBeta: 'Beta testing',
   footerCaseStudy: 'Case study',
   footerImpact: 'Impact',
@@ -578,7 +578,7 @@ const EN: UiCopy = {
 
 const RU: UiCopy = {
   navDashboard: 'Главная',
-  navWhy: 'Почему я создал это',
+  navWhy: 'О проекте',
   navAgent: 'Агент',
   navLogin: 'Войти',
   navLogout: 'Выйти',
@@ -596,7 +596,7 @@ const RU: UiCopy = {
   heroSubtitle:
     'MindPulse помогает учиться, планировать, восстанавливать мотивацию, строить привычки, разбивать цели и рефлексировать без чувства вины. Начни как гость или создай аккаунт, когда захочешь сохранять прогресс.',
   heroOpenChat: 'Открыть чат',
-  heroWhy: 'Почему я создал это',
+  heroWhy: 'О проекте',
   onboardingLabel: 'Начни здесь',
   onboardingTitle: 'Получи пользу меньше чем за минуту.',
   onboardingIntro:
@@ -708,7 +708,7 @@ const RU: UiCopy = {
   ],
 
   footerDashboard: 'Главная',
-  footerWhy: 'Почему я создал это',
+  footerWhy: 'О проекте',
   footerBeta: 'Бета-тестирование',
   footerCaseStudy: 'Кейс проекта',
   footerImpact: 'Результаты',
@@ -899,7 +899,7 @@ const RU: UiCopy = {
 
 const KK: UiCopy = {
   navDashboard: 'Басты бет',
-  navWhy: 'Неге жасадым',
+  navWhy: 'Жоба туралы',
   navAgent: 'Агент',
   navLogin: 'Кіру',
   navLogout: 'Шығу',
@@ -917,7 +917,7 @@ const KK: UiCopy = {
   heroSubtitle:
     'MindPulse оқуға, жоспарлауға, мотивацияны қалпына келтіруге, әдеттер қалыптастыруға, мақсаттарды бөлуге және кінәсіз рефлексияға көмектеседі. Қонақ ретінде бастаңыз немесе прогресті сақтағыңыз келсе аккаунт ашыңыз.',
   heroOpenChat: 'AI чатын ашу',
-  heroWhy: 'Неге жасадым',
+  heroWhy: 'Жоба туралы',
   onboardingLabel: 'Осы жерден баста',
   onboardingTitle: 'Бір минутқа жетпей пайда ал.',
   onboardingIntro:
@@ -1036,7 +1036,7 @@ const KK: UiCopy = {
   ],
 
   footerDashboard: 'Басты бет',
-  footerWhy: 'Неге жасадым',
+  footerWhy: 'Жоба туралы',
   footerBeta: 'Бета-тест',
   footerCaseStudy: 'Жоба кейсі',
   footerImpact: 'Нәтиже',

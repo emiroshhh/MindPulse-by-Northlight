@@ -11,6 +11,7 @@ import {
 } from 'react';
 import {
   applyDocumentLanguage,
+  isStoredLanguage,
   readLanguagePreference,
   setLanguagePreference,
   subscribeToLanguagePreference,
@@ -29,7 +30,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<LanguageCode>('en');
 
   useEffect(() => {
-    setLanguageState(readLanguagePreference());
+    // A localized guide hands its language to the app once, even in a new tab.
+    const { hash, pathname, search } = window.location;
+    const guideLanguage = hash.startsWith('#lang=') && hash.slice(6);
+    if (isStoredLanguage(guideLanguage)) {
+      setLanguagePreference(guideLanguage);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Apply the incoming guide language after the server markup hydrates.
+      setLanguageState(guideLanguage);
+      window.history.replaceState(window.history.state, '', pathname + search);
+    } else {
+      setLanguageState((current) => readLanguagePreference(current));
+    }
     return subscribeToLanguagePreference(setLanguageState);
   }, []);
 

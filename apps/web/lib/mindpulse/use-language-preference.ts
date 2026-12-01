@@ -22,6 +22,7 @@ export function useLanguagePreference() {
 
   useEffect(() => {
     const stored = readLanguagePreference();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the browser preference after the server markup hydrates.
     setLanguageState(stored);
     return subscribeToLanguagePreference(setLanguageState);
   }, []);

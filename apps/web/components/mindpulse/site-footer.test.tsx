@@ -14,7 +14,7 @@ describe('SiteFooter', () => {
       '/app',
     );
     expect(
-      screen.getByRole('link', { name: 'Why I built this' }),
+      screen.getByRole('link', { name: 'About the project' }),
     ).toHaveAttribute('href', '/why');
     expect(screen.getByRole('link', { name: 'Beta testing' })).toHaveAttribute(
       'href',

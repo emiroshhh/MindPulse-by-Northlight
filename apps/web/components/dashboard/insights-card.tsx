@@ -41,6 +41,7 @@ export function InsightsCard({
         GUEST_RECOVERY_KEY,
         null,
       );
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Guest insights come from browser storage after hydration.
       setInsights({
         activeDays: null,
         messagesToday: null,

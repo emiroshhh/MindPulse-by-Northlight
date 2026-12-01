@@ -1,8 +1,14 @@
-import type { Metadata } from 'next';
+import { copyFor } from '@/lib/mindpulse/i18n';
+import { publicToolMetadata } from '@/lib/seo';
 import { RecoveryFlow } from '@/components/recovery/recovery-flow';
 import { getCurrentUser, publicUser } from '@/lib/server/auth';
 
-export const metadata: Metadata = { title: 'Recovery Mode' };
+const recovery = copyFor('en').recovery;
+export const metadata = publicToolMetadata({
+  route: '/recovery',
+  title: recovery.eyebrow,
+  explanation: recovery.intro,
+});
 export const dynamic = 'force-dynamic';
 
 export default async function RecoveryPage() {

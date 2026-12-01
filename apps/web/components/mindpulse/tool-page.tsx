@@ -59,6 +59,7 @@ export function ToolPage({
   }, [language, tool]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reconcile a refreshed server session with the existing client session.
     setUser(initialUser);
   }, [initialUser]);
 
@@ -178,6 +179,12 @@ export function ToolPage({
             <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
               {localizedTool.outcome}
             </p>
+            <a
+              href="#tool-input"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-canvas"
+            >
+              {ui.onboardingLabel}
+            </a>
           </div>
 
           {/* Access card — neutral until auth is confirmed */}

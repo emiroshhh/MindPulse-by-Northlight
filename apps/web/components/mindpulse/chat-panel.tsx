@@ -156,6 +156,7 @@ export function ChatPanel({
   }, [user]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Navigation can select another mode while the panel stays mounted.
     setMode(initialMode);
   }, [initialMode]);
 
@@ -165,6 +166,7 @@ export function ChatPanel({
   // before the /api/auth/me check confirms the real user.
   useEffect(() => {
     if (!authReady) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Load the appropriate local or account history only after session reconciliation.
     void loadHistory();
     setUsage(null);
     setLimitAccountRequired(false);
@@ -336,7 +338,8 @@ export function ChatPanel({
 
   return (
     <section
-      className={`grid gap-5 ${fixedMode ? '' : 'lg:grid-cols-[20rem_1fr]'} ${className}`}
+      id={fixedMode ? 'tool-input' : undefined}
+      className={`grid gap-5 ${fixedMode ? 'scroll-mt-24' : 'lg:grid-cols-[20rem_1fr]'} ${className}`}
     >
       {!fixedMode && (
         <div className="rounded-mp bg-surface p-5 shadow-soft">

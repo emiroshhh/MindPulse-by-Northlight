@@ -71,6 +71,7 @@ export function AccountSection({
         clearClientSessionToken();
         setState('deleted');
         window.setTimeout(() => {
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Discard in-memory account data after account deletion.
           window.location.href = '/';
         }, 1500);
         return;

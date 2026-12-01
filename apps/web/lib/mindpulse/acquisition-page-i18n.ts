@@ -18,6 +18,7 @@ export type AcquisitionPageCopy = {
   exampleTitle: string;
   exampleContext: string;
   exampleItems: string[];
+  teacherMessage?: { heading: string; text: string };
   limitsTitle: string;
   limitsIntro: string;
   limits: string[];
@@ -39,7 +40,7 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       eyebrow: 'AI study planner for students',
       title: 'Build a realistic study plan with AI.',
       intro:
-        'A useful study plan does more than list every task. It shows what matters first, breaks large assignments into startable steps, protects time for rest, and changes when your week changes. MindPulse helps you turn a messy workload into the next few actions without requiring a perfect schedule.',
+        'Start with your next deadline and the time you have before it. For example, tell the planner, “I have a biology quiz on Thursday and 25 minutes after practice. Help me choose one topic to test myself on and leave a spare block for anything I miss.”',
       answerTitle: 'What an AI study planner should do',
       answerBody:
         'Give it the work you know about, the real deadlines, and the time you can use. A good result should rank the work, split vague tasks into concrete actions, and leave room to adjust. It should not fill every hour or pretend it knows deadlines you did not provide.',
@@ -129,7 +130,7 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       eyebrow: 'ИИ-планировщик учёбы для студентов',
       title: 'Составь реалистичный план учёбы с ИИ.',
       intro:
-        'Полезный учебный план — не просто список всех дел. Он показывает, что важно сейчас, разбивает большие задания на понятные шаги, оставляет время на отдых и меняется вместе с неделей. MindPulse помогает превратить сумбурную нагрузку в несколько ближайших действий без требования составить идеальное расписание.',
+        'Уточни у учителя темы контрольной и запиши, сколько времени у тебя есть. Например, спроси планировщик: «В пятницу контрольная по дробям. Сложение я понимаю, а в делении путаюсь. Сегодня есть 20 минут. Как проверить себя и что оставить на завтра?»',
       answerTitle: 'Что должен делать ИИ-планировщик учёбы',
       answerBody:
         'Передай ему известные задания, реальные сроки и время, которым действительно располагаешь. Хороший план расставит приоритеты, превратит расплывчатые задачи в конкретные действия и оставит место для изменений. Он не должен занимать каждый час или придумывать сроки, которых ты не указал.',
@@ -220,9 +221,9 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       title: 'ЖИ көмегімен шынайы оқу жоспарын құр.',
       intro:
         'Пайдалы оқу жоспары барлық тапсырманы тізіп қана қоймайды. Ол алдымен не маңызды екенін көрсетеді, үлкен жұмысты бастауға болатын қадамдарға бөледі, демалысқа уақыт қалдырады және апта өзгерсе, бірге өзгереді. MindPulse ретсіз оқу жүктемесін мінсіз кесте талап етпей, бірнеше нақты әрекетке айналдыруға көмектеседі.',
-      answerTitle: 'ЖИ оқу жоспарлаушысы не істеуі керек',
+      answerTitle: 'Оқу жоспарын жасау үшін ЖИ-ге не жазуға болады?',
       answerBody:
-        'Белгілі тапсырмаларды, нақты мерзімдерді және шынымен қолжетімді уақытты енгіз. Жақсы жоспар жұмысты маңыздылығына қарай реттеп, түсініксіз тапсырмаларды нақты әрекетке бөліп, өзгеріске орын қалдырады. Ол әр сағатты толтырмауы және сен бермеген мерзімді ойдан шығармауы керек.',
+        'Мысалы, былай жаз: «Бейсенбіде математикадан бақылау жұмысы бар. Бөлшектерді қоса аламын, бірақ бөлуден қиналамын. Бүгін 20 минут, ертең 30 минут уақытым бар. Қай есептен бастайын?» Ұсынылған тақырыптарды мұғалім берген тізіммен салыстыр.',
       fitTitle: 'Бұл тәсіл мына жағдайда пайдалы',
       fitItems: [
         'бірнеше тапсырма бар, бірақ неден бастау керегі түсініксіз болса',
@@ -303,13 +304,13 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       ctaLabel: 'Күнделікті жоспарлаушыны ашу',
     },
     es: {
-      metadataTitle: 'Planificador de estudio con IA — Crea un plan realista',
+      metadataTitle: 'Cómo organizar el estudio con IA y crear un plan semanal',
       metadataDescription:
         'Crea un plan de estudio realista con tareas, exámenes, entregas y el tiempo que de verdad tienes. Incluye un proceso práctico, ejemplo y límites claros.',
       eyebrow: 'Planificador de estudio con IA para estudiantes',
       title: 'Crea un plan de estudio realista con IA.',
       intro:
-        'Un buen plan de estudio no se limita a enumerar pendientes. Te ayuda a decidir qué va primero, divide los trabajos grandes en pasos que puedes empezar, reserva tiempo para descansar y cambia cuando cambia tu semana. MindPulse convierte una carga desordenada en las próximas acciones sin pedirte un horario perfecto.',
+        'Para organizar el estudio con IA, dale al planificador las fechas de tus exámenes y los ratos libres de cada día. Por ejemplo: «Tengo biología el jueves e historia el viernes. El lunes puedo estudiar 45 minutos. ¿Cómo reparto ese tiempo entre las dos asignaturas?»',
       answerTitle: 'Qué debería hacer un planificador de estudio con IA',
       answerBody:
         'Dale las tareas que conoces, las fechas reales y el tiempo del que dispones. Un resultado útil prioriza, convierte objetivos vagos en acciones concretas y deja margen para ajustar. No debería ocupar cada hora ni inventar fechas que no proporcionaste.',
@@ -395,14 +396,13 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
   },
   'catch-up-on-schoolwork': {
     en: {
-      metadataTitle: 'How to Catch Up on Missed Schoolwork Without Panicking',
+      metadataTitle: 'How to Catch Up on Missed Schoolwork: A 3-Day Plan',
       metadataDescription:
-        'A practical way to catch up after missed classes or overdue assignments: make the work visible, verify priorities, contact teachers, and restart in small steps.',
+        'Use a three-day catch-up plan for overdue assignments. See what to do today, which work to prioritize, and a message you can adapt for your teacher.',
       eyebrow: 'Catch-up plan for students',
-      title:
-        'Catch up on missed schoolwork without trying to do everything at once.',
+      title: 'How to catch up on missed schoolwork in small steps',
       intro:
-        'Falling behind can make every task feel equally urgent. The fastest-looking response—staying up late and attacking the whole pile—often creates more confusion. A recovery plan starts by finding out what still matters, what can be negotiated, and what one action will reduce uncertainty today.',
+        'Open your assignment list and pick one class. Ask the teacher which missing task still counts and when it is due. The three-day example below shows how to fit that work around the classes you are attending now.',
       answerTitle: 'Start with triage, not guilt',
       answerBody:
         'Your first job is not to finish everything. It is to replace an unknown pile with a verified list. Confirm what is due, what still earns credit, what depends on another person, and what can wait. Then choose a small block of work that makes tomorrow easier.',
@@ -439,7 +439,11 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
           body: 'Plan a small number of blocks around sleep and existing commitments. Update the plan when teachers respond. Recovery becomes manageable when each day reduces uncertainty.',
         },
       ],
-      exampleTitle: 'Example: a three-day restart',
+      teacherMessage: {
+        heading: 'A message you can adapt for your teacher',
+        text: 'Hi [teacher’s name], I missed [class or dates]. I found [assignment] in the class portal. Should I start there, and when would you like me to turn it in? I can work on it [day]. Thank you, [your name].',
+      },
+      exampleTitle: 'A three-day catch-up plan',
       exampleContext:
         'A student returns after four missed days with two overdue worksheets, an essay due soon, and notes missing from one lesson. A realistic restart could look like this:',
       exampleItems: [
@@ -490,9 +494,9 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       metadataDescription:
         'Практический план после пропусков: собрать задания, проверить приоритеты, связаться с преподавателями и вернуться к учёбе маленькими шагами.',
       eyebrow: 'План возвращения к учёбе',
-      title: 'Наверстай учёбу после пропусков, не пытаясь сделать всё сразу.',
+      title: 'Как наверстать пропущенные уроки',
       intro:
-        'Когда накапливаются долги, каждая задача кажется одинаково срочной. Самая быстрая на вид реакция — не спать и взяться за всю кучу — часто только усиливает путаницу. План восстановления начинается с проверки: что ещё важно, о чём можно договориться и какое одно действие сегодня уменьшит неопределённость.',
+        'Открой дневник и выпиши пропущенные темы по одному предмету. Если впереди контрольная, спроси учителя, какую тему разобрать первой и когда можно подойти с вопросами. Ниже — пример плана на три дня и сообщение, которое можно отправить учителю.',
       answerTitle: 'Начни с разбора, а не с чувства вины',
       answerBody:
         'Первая задача — не закончить всё, а превратить неизвестную кучу в проверенный список. Уточни, что нужно сдать, за что ещё можно получить баллы, где требуется ответ другого человека и что может подождать. Затем выбери короткий блок работы, который упростит завтрашний день.',
@@ -529,7 +533,11 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
           body: 'Размести несколько коротких блоков вокруг сна и обязательных дел. Обнови план после ответов преподавателей. Возвращение становится посильным, когда каждый день уменьшает неопределённость.',
         },
       ],
-      exampleTitle: 'Пример: перезапуск на три дня',
+      teacherMessage: {
+        heading: 'Как написать учителю после пропуска',
+        text: 'Здравствуйте, [имя и отчество]! Меня не было на уроке [дата]. В дневнике указана тема «[тема]». Что мне разобрать к следующему занятию? Подскажите, пожалуйста, когда можно сдать [работу] и подойти с вопросами. Спасибо! [Имя, класс]',
+      },
+      exampleTitle: 'Как распределить пропущенную работу на три дня',
       exampleContext:
         'Студент возвращается после четырёх дней пропусков: две просроченные работы, скоро сдавать эссе, а по одной теме нет конспекта. Реалистичный перезапуск может выглядеть так:',
       exampleItems: [
@@ -581,9 +589,9 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       metadataDescription:
         'Өткізіп алған сабақтардан кейін тапсырмаларды жинау, басымдықтарды тексеру, мұғалімдермен байланысу және оқуға шағын қадаммен оралу жоспары.',
       eyebrow: 'Оқуға қайта оралу жоспары',
-      title: 'Барлығын бірден орындамай-ақ, өткізіп алған оқуды ретте.',
+      title: 'Қалып қойған сабақты қалай қуып жетуге болады?',
       intro:
-        'Оқу жұмысы жиналғанда әр тапсырма бірдей шұғыл болып көрінеді. Түнімен ұйықтамай, бүкіл тізімді бірден орындауға тырысу көбіне шатасуды күшейтеді. Қалпына келу жоспары әлі не маңызды екенін, нені келісуге болатынын және бүгін қай әрекет белгісіздікті азайтатынын анықтаудан басталады.',
+        'Электрондық күнделіктен сабаққа бармаған күндеріңді аш. Бір пәнді таңдап, сабақтың тақырыбы мен үй тапсырмасын жазып ал. Қай тапсырманы алдымен орындау керегін мұғалімнен сұра. Төменде үш күнге арналған жоспар мен хабарлама үлгісі бар.',
       answerTitle: 'Кінәдан емес, реттеуден баста',
       answerBody:
         'Алғашқы міндет — бәрін аяқтау емес, белгісіз жұмысты тексерілген тізімге айналдыру. Нені тапсыру керек, қай жұмыс әлі бағаланады, қай жерде басқа адамның жауабы қажет және не күте алатынын анықта. Содан кейін ертеңгі күнді жеңілдететін шағын жұмыс бөлігін таңда.',
@@ -620,7 +628,11 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
           body: 'Ұйқы мен міндеттердің арасына бірнеше шағын жұмыс бөлігін қой. Мұғалімдер жауап бергенде жоспарды жаңарт. Әр күн белгісіздікті азайтса, оқуға оралу жеңілдейді.',
         },
       ],
-      exampleTitle: 'Мысал: үш күндік қайта бастау',
+      teacherMessage: {
+        heading: 'Мұғалімге жазатын хабарлама үлгісі',
+        text: 'Сәлеметсіз бе! Мен [күні] сабақта болмадым. Күнделіктен [тақырып] тақырыбын көрдім. Келесі сабаққа дейін қай тапсырманы орындағаным дұрыс? [Тапсырманың атауы] жұмысын қашан тапсыруыма болады? Рақмет! [Атың, сыныбың]',
+      },
+      exampleTitle: 'Қалып қойған тапсырмаларды үш күнге бөлу үлгісі',
       exampleContext:
         'Студент төрт күн сабаққа қатыспай, екі кешіккен тапсырма, жақын эссе мерзімі және бір сабақтың жоқ конспектісімен оралды. Шынайы қайта бастау былай көрінуі мүмкін:',
       exampleItems: [
@@ -672,9 +684,9 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
       metadataDescription:
         'Un plan práctico tras faltar a clase o acumular tareas: haz visible el trabajo, verifica prioridades, habla con docentes y retoma con pasos pequeños.',
       eyebrow: 'Plan para retomar los estudios',
-      title: 'Ponte al día sin intentar hacer todas las tareas a la vez.',
+      title: 'Cómo ponerte al día con las tareas después de faltar a clase',
       intro:
-        'Cuando te atrasas, todas las tareas parecen igual de urgentes. La reacción que parece más rápida —dormir menos y atacar toda la pila— suele crear más confusión. Un plan para retomar empieza por descubrir qué sigue siendo importante, qué puedes negociar y qué acción reducirá hoy la incertidumbre.',
+        'Elige una asignatura y comprueba qué quedó pendiente durante tu ausencia. Pide los apuntes a un compañero y acuerda con tu profesor qué entregar primero. Puedes adaptar el ejemplo de tres días y el mensaje de abajo a tus propias fechas.',
       answerTitle: 'Empieza por ordenar, no por culparte',
       answerBody:
         'Tu primera tarea no es terminarlo todo. Es convertir una pila desconocida en una lista verificada. Confirma qué debes entregar, qué todavía cuenta, qué depende de otra persona y qué puede esperar. Después, elige un bloque pequeño que haga que mañana sea más fácil.',
@@ -711,7 +723,11 @@ const PAGES: Record<AcquisitionPageId, LocalizedAcquisitionPage> = {
           body: 'Coloca pocos bloques alrededor del sueño y de tus obligaciones. Actualiza el plan cuando respondan los docentes. Retomar se vuelve manejable cuando cada día reduce la incertidumbre.',
         },
       ],
-      exampleTitle: 'Ejemplo: retomar en tres días',
+      teacherMessage: {
+        heading: 'Un mensaje para acordar las entregas con tu profesor',
+        text: 'Hola, [nombre]. Falté a clase el [fecha] y ya conseguí los apuntes de [tema]. Tengo pendientes [tarea A] y [tarea B]. ¿Cuál debería entregar primero? Puedo empezar el [día]. ¿Qué fecha de entrega le parece bien? Gracias, [tu nombre].',
+      },
+      exampleTitle: 'Un plan de tres días para ponerte al día',
       exampleContext:
         'Un estudiante vuelve después de faltar cuatro días. Tiene dos hojas de ejercicios atrasadas, un ensayo próximo y le faltan apuntes de una clase. Un reinicio realista podría ser:',
       exampleItems: [
